@@ -16,6 +16,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.animal.chicken.ChickenSoundVariants;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -503,7 +504,7 @@ public class Penguin extends Animal
             Vec3 velocity = this.getDeltaMovement();
             double horizontalSpeed = Math.sqrt(velocity.x * velocity.y + velocity.z);
             float pitch = (float)(-Mth.atan2(velocity.y, horizontalSpeed) * (180F / Math.PI));
-            this.setXRot(Mth.clamp(pitch, 15.0F, 165.0F));
+            this.setXRot(Math.clamp(pitch, 15.0F, 165.0F));
         }
         else
         {
@@ -547,7 +548,7 @@ public class Penguin extends Animal
     protected @Nullable SoundEvent getDeathSound() { return super.getDeathSound(); }
 
     @Override
-    protected void playStepSound(BlockPos pos, BlockState state) { this.playSound(SoundEvents.CHICKEN_STEP.value(), 0.15F, 1.0F); }
+    protected void playStepSound(BlockPos pos, BlockState state) { this.playSound(SoundEvents.CHICKEN_SOUNDS.get(ChickenSoundVariants.SoundSet.CLASSIC).adultSounds().stepSound().orElseThrow().value(), 0.15F, 1.0F); }
 
     @Override
     protected void playSwimSound(float volume) { super.playSwimSound(volume * 1.5F); }

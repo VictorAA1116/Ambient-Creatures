@@ -3,7 +3,6 @@ package com.victor.ambient_creatures.world.entity.client.raccoon;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartNames;
-import net.minecraft.util.Mth;
 
 public class RaccoonModel extends EntityModel<RaccoonRenderState>
 {
@@ -47,7 +46,7 @@ public class RaccoonModel extends EntityModel<RaccoonRenderState>
     {
         if (isStanding)
         {
-            headPitch = Mth.clamp(headPitch, -30, 30);
+            headPitch = Math.clamp(headPitch, -30.0f, 30.0f);
 
             this.head.zRot = headYaw * 0.7f * (float)(Math.PI / 180.0);
             this.head.yRot = headYaw * 0.3f * (float)(Math.PI / 180.0);

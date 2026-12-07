@@ -10,6 +10,7 @@ import com.victor.ambient_creatures.world.entity.animal.Capybara;
 import com.victor.ambient_creatures.world.entity.animal.Penguin;
 import com.victor.ambient_creatures.world.entity.client.raccoon.RaccoonRenderer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -54,10 +55,10 @@ public class ModEntities
     {
         ModEntityModelLayers.registerModelLayers();
 
-        EntityRenderers.register(CAPYBARA, CapybaraRenderer::new);
-        EntityRenderers.register(OWL, OwlRenderer::new);
-        EntityRenderers.register(PENGUIN, PenguinRenderer::new);
-        EntityRenderers.register(RACCOON, RaccoonRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CAPYBARA, CapybaraRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, OWL, OwlRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PENGUIN, PenguinRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, RACCOON, RaccoonRenderer::new);
     }
 
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder)
