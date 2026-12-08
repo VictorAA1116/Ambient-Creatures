@@ -22,7 +22,7 @@ public class ModEntitySpawns
     public static boolean canCapybaraSpawn(EntityType<Capybara> type, ServerLevelAccessor level, EntitySpawnReason spawnReason, BlockPos blockPos, RandomSource random)
     {
 
-        if (Animal.checkAnimalSpawnRules(type, level,spawnReason, blockPos, random))
+        if (Capybara.checkCapybaraSpawnRules(type, level,spawnReason, blockPos, random))
         {
             return true;
         }
