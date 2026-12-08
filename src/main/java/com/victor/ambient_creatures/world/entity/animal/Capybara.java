@@ -344,4 +344,11 @@ public class Capybara extends TamableAnimal
     {
         return ModEntities.CAPYBARA.create(level, EntitySpawnReason.BREEDING);
     }
+    
+    public static boolean checkCapybaraSpawnRules(EntityType<Capybara> entityType, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random)
+    {
+        boolean nearWaterOrRiver = BlockPos.betweenClosedStream(pos.offset(-5, -2, -5), pos.offset(5, 2, 5)).anyMatch(p -> level.getBlockState(p).is(Blocks.WATER));
+
+        return nearWaterOrRiver && Animal.checkAnimalSpawnRules(entityType, level, spawnType, pos, random);
+    }
 }
